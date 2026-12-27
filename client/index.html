@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JolCar | Carsharing &amp; Vehicle Rentals in Astana</title>
+  <meta name="description" content="Unlock Astana sedans, crossovers, and grand tourers by the minute or reserve multi-day rentals with transparent pricing and full technical specifications.">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png?v=4">
+  <link rel="icon" type="image/png" sizes="128x128" href="./assets/favicon.png?v=4">
+  <link rel="apple-touch-icon" href="./assets/favicon.png?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/layout.css">
+  <link rel="stylesheet" href="./styles/components.css">
+</head>
+<body>
+  <!-- Single-Line Fixed Header over Full-Bleed Hero -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="JolCar Astana home">
+        <img
+          src="./assets/jolcars-logo.png"
+          alt="jolcars."
+          class="brand-logo"
+          width="809"
+          height="320"
+        >
+        <span class="brand-city">Astana</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#fleet" class="nav-link">Fleet</a>
+        <a href="#spotlight" class="nav-link">Grand tourer</a>
+        <a href="#reservations" class="nav-link">Reservations</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-carbon btn-compact" id="headerNewBookingBtn">
+          New reservation
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Full-Bleed Astana Golden-Hour Hero Stage -->
+    <section class="hero-stage" aria-labelledby="heroHeading">
+      <div class="hero-backdrop">
+        <img
+          src="./assets/images/hero-astana.png"
+          alt="Silver fastback sedan parked on a sunlit Astana plaza with Baiterek Tower and modern skyline at golden hour"
+          width="1920"
+          height="1080"
+          fetchpriority="high"
+        >
+      </div>
+
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title" id="heroHeading">Drive Astana on your schedule.</h1>
+          <p class="hero-copy">
+            Unlock city sedans, crossovers, and grand tourers by the minute or book multi-day trips across Astana with transparent rates.
+          </p>
+          <a href="#fleet" class="btn btn-primary">Explore Astana fleet</a>
+        </div>
+      </div>
+
+      <div class="container hero-horizon">
+        <form class="trip-bar" id="heroTripForm" novalidate>
+          <div class="trip-field">
+            <label for="heroZoneSelect">Pickup zone</label>
+            <select id="heroZoneSelect" name="zone">
+              <option value="Baiterek Esplanade">Baiterek Esplanade</option>
+              <option value="EXPO Boulevard">EXPO Boulevard</option>
+              <option value="Khan Shatyr Plaza">Khan Shatyr Plaza</option>
+              <option value="Astana International Airport">Astana International Airport</option>
+              <option value="Botanical Garden North">Botanical Garden North</option>
+            </select>
+          </div>
+
+          <div class="trip-field">
+            <label for="heroStartDate">Pickup date</label>
+            <input type="date" id="heroStartDate" name="startDate" value="2027-02-10" class="tabular">
+          </div>
+
+          <div class="trip-field">
+            <label for="heroEndDate">Return date</label>
+            <input type="date" id="heroEndDate" name="endDate" value="2027-02-14" class="tabular">
+          </div>
+
+          <button type="submit" class="btn btn-primary">Start reservation</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. Astana Fleet Catalog & Interactive Specs Launcher -->
+    <section class="fleet-section" id="fleet" aria-labelledby="fleetHeading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-heading-group">
+            <h2 class="section-title" id="fleetHeading">Pick the right car for every trip</h2>
+            <p class="section-subtitle">
+              Switch between per-minute carsharing and daily rental pricing, inspect full mechanical specifications, and reserve in seconds.
+            </p>
+          </div>
+
+          <!-- Non-button connected segmented rate toggle -->
+          <fieldset class="segmented-control segmented-control-accent" aria-label="Pricing mode">
+            <legend class="sr-only">Pricing mode</legend>
+            <label class="segmented-option">
+              <input type="radio" name="rateMode" value="day" checked>
+              <span>Daily rental</span>
+            </label>
+            <label class="segmented-option">
+              <input type="radio" name="rateMode" value="min">
+              <span>Per minute</span>
+            </label>
+          </fieldset>
+        </div>
+
+        <div class="fleet-toolbar">
+          <div class="fleet-toolbar-filters">
+            <fieldset class="segmented-control" aria-label="Filter fleet by vehicle class">
+              <legend class="sr-only">Vehicle class</legend>
+              <label class="segmented-option">
+                <input type="radio" name="fleetCategory" value="all" checked>
+                <span>All vehicles</span>
+              </label>
+              <label class="segmented-option">
+                <input type="radio" name="fleetCategory" value="Sedan">
+                <span>Sedans</span>
+              </label>
+              <label class="segmented-option">
+                <input type="radio" name="fleetCategory" value="Crossover">
+                <span>Crossovers</span>
+              </label>
+              <label class="segmented-option">
+                <input type="radio" name="fleetCategory" value="Grand Tourer">
+                <span>Grand tourers</span>
+              </label>
+            </fieldset>
+
+            <label class="sr-only" for="fleetFuelFilter">Powertrain filter</label>
+            <select id="fleetFuelFilter" class="control-select">
+              <option value="all">All powertrains</option>
+              <option value="Gasoline">Gasoline</option>
+              <option value="Hybrid">Hybrid</option>
+            </select>
+          </div>
+
+          <label class="sr-only" for="fleetSearchInput">Search fleet models</label>
+          <input
+            type="search"
+            id="fleetSearchInput"
+            class="control-input"
+            placeholder="Search model or pickup zone..."
+          >
+        </div>
+
+        <div class="fleet-grid" id="fleetGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 3. Asymmetric Automotive Brochure Split Spotlight -->
+    <section class="brochure-section" id="spotlight" aria-labelledby="spotlightHeading">
+      <div class="container">
+        <div class="brochure-stage" id="brochureStage">
+          <div class="brochure-left">
+            <div>
+              <h2 class="section-title" id="spotlightHeading">Built for open boulevards</h2>
+              <p class="section-subtitle" id="brochureDescription">
+                Naturally aspirated V8 response and sculpted grand touring ergonomics tailored for weekend escapes beyond Astana.
+              </p>
+            </div>
+
+            <div class="brochure-visual-wrap">
+              <img
+                id="brochureCarImage"
+                src="./assets/images/car-lexus-lc500.png"
+                alt="Lexus LC 500 three-quarter studio profile"
+                width="960"
+                height="540"
+              >
+            </div>
+
+            <fieldset class="segmented-control brochure-picker" id="brochurePicker" aria-label="Preview fleet model on specification stage">
+              <legend class="sr-only">Featured vehicle selector</legend>
+            </fieldset>
+          </div>
+
+          <div class="brochure-right">
+            <div>
+              <h3 class="section-title" id="brochureModelTitle" style="color: #ffffff;">Lexus LC 500</h3>
+              <p class="vehicle-meta-line" id="brochureRateSummary" style="color: rgba(255, 255, 255, 0.88);">
+                89,900 ₸ / day · 240 ₸ / min · EXPO Boulevard
+              </p>
+            </div>
+
+            <div class="brochure-spec-sheet" id="brochureSpecSheet"></div>
+
+            <div>
+              <button type="button" class="btn btn-on-dark" id="brochureReserveBtn">
+                Reserve Lexus LC 500
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Live Reservations Desk (/api/bookings REST CRUD) -->
+    <section class="bookings-section" id="reservations" aria-labelledby="reservationsHeading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-heading-group">
+            <h2 class="section-title" id="reservationsHeading">Manage active reservations</h2>
+            <p class="section-subtitle">
+              Filter live reservations by status, inspect any booking record by ID, create new trips, or update existing schedules.
+            </p>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="openCreateBookingBtn">
+            Add reservation
+          </button>
+        </div>
+
+        <!-- Inline Server Error Banner (400 / 404 / 500) -->
+        <div class="server-banner" id="mainServerBanner" role="alert" hidden>
+          <div class="server-banner-body">
+            <span class="http-code-tag" id="mainBannerCode">HTTP 400</span>
+            <span class="server-banner-msg" id="mainBannerMessage"></span>
+          </div>
+          <button type="button" class="server-banner-close" id="mainBannerClose" aria-label="Dismiss alert">&times;</button>
+        </div>
+
+        <div class="bookings-controls-grid">
+          <!-- Live Query-Parameter Status Filter (?status=...) -->
+          <fieldset class="segmented-control" id="bookingStatusGroup" aria-label="Filter reservations by status">
+            <legend class="sr-only">Reservation status filter</legend>
+            <label class="segmented-option">
+              <input type="radio" name="bookingStatus" value="all" checked>
+              <span>All reservations</span>
+            </label>
+            <label class="segmented-option">
+              <input type="radio" name="bookingStatus" value="confirmed">
+              <span>Confirmed</span>
+            </label>
+            <label class="segmented-option">
+              <input type="radio" name="bookingStatus" value="pending">
+              <span>Pending</span>
+            </label>
+            <label class="segmented-option">
+              <input type="radio" name="bookingStatus" value="cancelled">
+              <span>Cancelled</span>
+            </label>
+          </fieldset>
+
+          <div class="bookings-lookup-cluster">
+            <label class="sr-only" for="bookingSearchInput">Filter displayed reservations</label>
+            <input
+              type="search"
+              id="bookingSearchInput"
+              class="control-input"
+              placeholder="Filter by customer or car..."
+            >
+
+            <!-- Find by ID quick-lookup control (novalidate so server 400/404 responses surface directly) -->
+            <form class="lookup-form" id="findByIdForm" novalidate>
+              <label class="sr-only" for="findBookingIdInput">Find reservation by ID</label>
+              <input
+                type="text"
+                id="findBookingIdInput"
+                class="control-input tabular"
+                placeholder="Find by ID (e.g. 1)"
+                autocomplete="off"
+              >
+              <button type="submit" class="btn btn-outline btn-compact" id="findByIdBtn">
+                Find by ID
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="bookings-surface">
+          <div class="bookings-meta-bar">
+            <span id="bookingsCountLabel" class="tabular">Loading reservations...</span>
+            <span id="activeEndpointLabel" class="tabular">Request: GET /api/bookings</span>
+          </div>
+
+          <div class="bookings-table-wrap">
+            <table class="bookings-table" aria-describedby="bookingsCountLabel">
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Vehicle</th>
+                  <th scope="col">Customer</th>
+                  <th scope="col">Schedule</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="bookingsTableBody"></tbody>
+            </table>
+          </div>
+
+          <div id="bookingsEmptyContainer" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand-link" aria-label="JolCar Astana home">
+          <img
+            src="./assets/jolcars-logo-light.png"
+            alt="jolcars."
+            class="brand-logo"
+            width="817"
+            height="320"
+            loading="lazy"
+          >
+        </a>
+        <p class="footer-copy">Urban carsharing and multi-day vehicle rentals across Astana, Kazakhstan.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#fleet">Astana fleet</a>
+        <a href="#spotlight">Technical spotlight</a>
+        <a href="#reservations">Reservations desk</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Editorial Car Specs & Details Drawer -->
+  <dialog class="editorial-drawer" id="carSpecsDialog" aria-labelledby="specsDrawerTitle">
+    <div class="drawer-shell">
+      <div class="drawer-split-stage">
+        <div class="drawer-top-bar">
+          <span class="vehicle-meta-line" id="specsDrawerClass" style="font-weight: 600; color: var(--ink);"></span>
+          <button type="button" class="drawer-close-btn" data-close-dialog="carSpecsDialog" aria-label="Close specifications">&times;</button>
+        </div>
+        <div class="drawer-car-cutout">
+          <img id="specsDrawerImage" src="" alt="" width="720" height="405">
+        </div>
+      </div>
+
+      <div class="drawer-body">
+        <h2 class="drawer-title" id="specsDrawerTitle"></h2>
+        <p class="drawer-subtitle" id="specsDrawerSummary"></p>
+        <div class="spec-matrix" id="specsDrawerMatrix"></div>
+      </div>
+
+      <div class="drawer-footer">
+        <div>
+          <div class="vehicle-rate" id="specsDrawerDailyRate"></div>
+          <div class="vehicle-meta-line tabular" id="specsDrawerMinRate"></div>
+        </div>
+        <button type="button" class="btn btn-primary" id="specsDrawerBookBtn">
+          Reserve this vehicle
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Single Reservation & Matched Vehicle Dossier Drawer (GET /api/bookings/:id) -->
+  <dialog class="editorial-drawer" id="bookingDetailDialog" aria-labelledby="detailDrawerTitle">
+    <div class="drawer-shell">
+      <div class="drawer-split-stage drawer-split-stage-carbon">
+        <div class="drawer-top-bar">
+          <span class="status-pill" id="detailDrawerStatusPill">confirmed</span>
+          <button type="button" class="drawer-close-btn" data-close-dialog="bookingDetailDialog" aria-label="Close reservation details">&times;</button>
+        </div>
+        <div class="drawer-car-cutout">
+          <img id="detailDrawerImage" src="./assets/images/car-toyota-camry.png" alt="" width="720" height="405">
+        </div>
+      </div>
+
+      <div class="drawer-body">
+        <h2 class="drawer-title" id="detailDrawerTitle">Reservation #1</h2>
+        <p class="drawer-subtitle" id="detailDrawerSubtitle"></p>
+        <div class="spec-matrix" id="detailDrawerMatrix"></div>
+      </div>
+
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-danger btn-compact" id="detailDeleteBtn">
+          Delete reservation
+        </button>
+        <button type="button" class="btn btn-primary" id="detailEditBtn">
+          Edit reservation
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Create / Edit Reservation Drawer (POST /api/bookings & PUT /api/bookings/:id, novalidate) -->
+  <dialog class="editorial-drawer" id="bookingFormDialog" aria-labelledby="formDrawerTitle">
+    <div class="drawer-shell">
+      <div class="drawer-body">
+        <div class="drawer-top-bar" style="margin-bottom: 1.25rem;">
+          <h2 class="drawer-title" id="formDrawerTitle">New reservation</h2>
+          <button type="button" class="drawer-close-btn" data-close-dialog="bookingFormDialog" aria-label="Close form">&times;</button>
+        </div>
+
+        <p class="drawer-subtitle" id="formDrawerSubtitle" style="margin-bottom: 1.25rem;">
+          Select a fleet vehicle and trip schedule. Submissions validate directly against the reservation server.
+        </p>
+
+        <!-- Inline Server Error Banner inside Modal Top Layer -->
+        <div class="server-banner" id="formServerBanner" role="alert" hidden>
+          <div class="server-banner-body">
+            <span class="http-code-tag" id="formBannerCode">HTTP 400</span>
+            <span class="server-banner-msg" id="formBannerMessage"></span>
+          </div>
+          <button type="button" class="server-banner-close" id="formBannerClose" aria-label="Dismiss error">&times;</button>
+        </div>
+
+        <div class="form-vehicle-preview" id="formVehiclePreview" hidden>
+          <div>
+            <div class="booking-car-name" id="formPreviewTitle"></div>
+            <div class="booking-car-sub tabular" id="formPreviewRate"></div>
+          </div>
+          <img id="formPreviewImg" src="" alt="" width="180" height="100">
+        </div>
+
+        <form class="booking-form" id="bookingForm" novalidate style="margin-top: 1.15rem;">
+          <input type="hidden" id="bookingIdField" name="id" value="">
+
+          <div class="form-field">
+            <label for="bookingCarInput">Vehicle model</label>
+            <input
+              type="text"
+              id="bookingCarInput"
+              name="car"
+              list="fleetCarOptions"
+              placeholder="e.g. Kia K5 or Toyota Camry"
+              autocomplete="off"
+            >
+            <datalist id="fleetCarOptions"></datalist>
+          </div>
+
+          <div class="form-field">
+            <label for="bookingCustomerInput">Customer full name</label>
+            <input
+              type="text"
+              id="bookingCustomerInput"
+              name="customer"
+              placeholder="e.g. Aidar Nurlanov"
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="form-row-two">
+            <div class="form-field">
+              <label for="bookingStartInput">Pickup date (YYYY-MM-DD)</label>
+              <input type="date" id="bookingStartInput" name="startDate" class="tabular">
+            </div>
+
+            <div class="form-field">
+              <label for="bookingEndInput">Return date (YYYY-MM-DD)</label>
+              <input type="date" id="bookingEndInput" name="endDate" class="tabular">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="bookingStatusSelect">Reservation status</label>
+            <select id="bookingStatusSelect" name="status">
+              <option value="confirmed">Confirmed</option>
+              <option value="pending">Pending</option>
+              <option value="cancelled">Cancelled</option>
+              <option value="">Unset (test 400 validation)</option>
+            </select>
+            <p class="form-hint">Dates use YYYY-MM-DD format with return date after pickup date.</p>
+          </div>
+
+          <div class="drawer-footer" style="padding-inline: 0; margin-top: 0.75rem; background: transparent;">
+            <button type="button" class="btn btn-outline" data-close-dialog="bookingFormDialog">
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary" id="bookingSubmitBtn">
+              Confirm reservation
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-region" id="toastRegion" aria-live="assertive" aria-atomic="false"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

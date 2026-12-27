@@ -1,0 +1,843 @@
+/* JolCar Interactive Controls, Cards, Editorial Drawers & Feedback UI */
+
+/* Buttons (reserved strictly for primary/secondary actions, never filter walls) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.985);
+}
+
+.btn:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.btn-carbon {
+  background-color: var(--bg-carbon);
+  color: #ffffff;
+}
+
+.btn-carbon:hover:not(:disabled) {
+  background-color: #252932;
+}
+
+.btn-outline {
+  background-color: #ffffff;
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.btn-on-dark {
+  background-color: #ffffff;
+  color: var(--ink);
+}
+
+.btn-on-dark:hover:not(:disabled) {
+  background-color: #f3f4f6;
+}
+
+.btn-danger {
+  background-color: var(--status-cancelled-bg);
+  border-color: rgba(180, 35, 24, 0.22);
+  color: var(--status-cancelled-fg);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #fbd8d5;
+}
+
+.btn-compact {
+  padding: 0.5rem 0.95rem;
+  font-size: var(--text-sm);
+}
+
+.text-action {
+  background: none;
+  border: none;
+  padding: 0.25rem 0.4rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.text-action:hover {
+  color: var(--accent-text);
+  background-color: var(--accent-tint);
+}
+
+.text-action-danger {
+  color: var(--status-cancelled-fg);
+}
+
+.text-action-danger:hover {
+  color: var(--status-cancelled-fg);
+  background-color: var(--status-cancelled-bg);
+}
+
+/* Connected Segmented Radio Controls (Non-Button Mode & Filter Switches) */
+.segmented-control {
+  margin: 0;
+  padding: 0.25rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-subtle);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.segmented-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.segmented-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segmented-option span {
+  display: inline-block;
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.segmented-option input:checked + span {
+  background-color: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(17, 19, 23, 0.08);
+}
+
+.segmented-option input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.segmented-control-accent .segmented-option input:checked + span {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Clean Select & Input Controls */
+.control-select,
+.control-input {
+  height: 2.55rem;
+  padding: 0 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: #ffffff;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.control-select:hover,
+.control-input:hover {
+  border-color: var(--ink);
+}
+
+/* Fleet Vehicle Cards with Breakout Cutout Stage (Zero nested card boxes, zero decorative badges) */
+.vehicle-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--bg-subtle);
+  border-radius: var(--radius-lg);
+  padding: 0 1.5rem 1.5rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    transform var(--dur-med) var(--ease-out),
+    border-color var(--dur-med) var(--ease-out),
+    box-shadow var(--dur-med) var(--ease-out),
+    background-color var(--dur-med) var(--ease-out);
+}
+
+.vehicle-card:hover {
+  transform: translateY(-4px);
+  background-color: #ffffff;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-card);
+}
+
+.vehicle-cutout-stage {
+  position: relative;
+  height: 11.75rem;
+  margin-top: -1.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Subtle diagonal architectural stripe accent behind car cutout */
+.vehicle-cutout-stage::before {
+  content: '';
+  position: absolute;
+  width: 54%;
+  height: 68%;
+  right: 6%;
+  top: 22%;
+  background: linear-gradient(135deg, rgba(255, 85, 0, 0.11) 0%, rgba(255, 85, 0, 0.02) 100%);
+  transform: skewX(-16deg);
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+}
+
+.vehicle-cutout-stage img {
+  position: relative;
+  z-index: 1;
+  max-height: 10.8rem;
+  width: auto;
+  object-fit: contain;
+  filter: var(--car-drop-shadow);
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.vehicle-card:hover .vehicle-cutout-stage img {
+  transform: scale(1.035) translateX(3px);
+}
+
+.vehicle-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.vehicle-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.vehicle-rate {
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vehicle-meta-line {
+  margin: 0.25rem 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.vehicle-spec-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.vehicle-spec-cell {
+  display: flex;
+  flex-direction: column;
+}
+
+.vehicle-spec-key {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.vehicle-spec-val {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.vehicle-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.vehicle-zone-text {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+/* Brochure Switcher Tabs */
+.brochure-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Find by ID Form */
+#bookingSearchInput {
+  min-width: 14.5rem;
+}
+
+.lookup-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.lookup-form .control-input {
+  width: 13.5rem;
+}
+
+/* Reservations Data Table */
+.bookings-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.bookings-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.bookings-table th {
+  padding: 0.9rem 1.35rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: #ffffff;
+  white-space: nowrap;
+}
+
+.bookings-table td {
+  padding: 1rem 1.35rem;
+  font-size: var(--text-body);
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.bookings-table tbody tr {
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.bookings-table tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+.bookings-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.booking-id-cell {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.booking-car-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.booking-car-thumb {
+  width: 4.25rem;
+  height: 2.4rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.booking-car-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.booking-car-sub {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.booking-dates-cell {
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.booking-duration-sub {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+/* Genuine Semantic Status Cell inside Data Table */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.72rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-confirmed {
+  background-color: var(--status-confirmed-bg);
+  color: var(--status-confirmed-fg);
+}
+
+.status-pending {
+  background-color: var(--status-pending-bg);
+  color: var(--status-pending-fg);
+}
+
+.status-cancelled {
+  background-color: var(--status-cancelled-bg);
+  color: var(--status-cancelled-fg);
+}
+
+.booking-actions-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+/* Loading Skeletons */
+@keyframes pulseSurface {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.skeleton-row td {
+  padding: 1.15rem 1.35rem;
+}
+
+.skeleton-bar {
+  height: 0.95rem;
+  border-radius: var(--radius-sm);
+  background-color: #e6e8ee;
+  animation: pulseSurface 1.3s ease-in-out infinite;
+}
+
+/* Empty State */
+.empty-state {
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+.empty-state-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.empty-state-copy {
+  margin: 0.5rem 0 1.35rem;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+/* Inline Server Error / Status Banner */
+.server-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(180, 35, 24, 0.28);
+  background-color: var(--status-cancelled-bg);
+  color: var(--status-cancelled-fg);
+  margin-bottom: 1.25rem;
+}
+
+.server-banner[hidden] {
+  display: none;
+}
+
+.server-banner-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: var(--text-sm);
+}
+
+.http-code-tag {
+  display: inline-block;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--status-cancelled-fg);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.server-banner-msg {
+  font-weight: 600;
+  color: #7a160e;
+}
+
+.server-banner-close {
+  background: none;
+  border: none;
+  padding: 0.15rem 0.4rem;
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--status-cancelled-fg);
+  cursor: pointer;
+}
+
+/* Editorial Side Drawers & Modals (Native <dialog>) */
+.editorial-drawer {
+  margin: 0 0 0 auto;
+  padding: 0;
+  width: min(100vw, 40rem);
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: 100vw;
+  border: none;
+  background-color: var(--bg-page);
+  color: var(--ink);
+  box-shadow: var(--shadow-drawer);
+}
+
+.editorial-drawer::backdrop {
+  background-color: rgba(17, 19, 23, 0.54);
+  backdrop-filter: blur(4px);
+}
+
+.drawer-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+/* Asymmetric Split Header Stage inside Car Specs & Booking Dossier Drawers */
+.drawer-split-stage {
+  position: relative;
+  padding: 1.5rem 1.75rem 1.75rem;
+  background:
+    linear-gradient(105deg, var(--bg-subtle) 0%, var(--bg-subtle) 56%, var(--accent) 56.1%, var(--accent) 100%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.drawer-split-stage-carbon {
+  background:
+    linear-gradient(105deg, var(--bg-subtle) 0%, var(--bg-subtle) 58%, var(--bg-carbon) 58.1%, var(--bg-carbon) 100%);
+}
+
+.drawer-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.drawer-close-btn {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(17, 19, 23, 0.14);
+  background-color: #ffffff;
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.drawer-close-btn:hover {
+  transform: scale(1.05);
+}
+
+.drawer-car-cutout {
+  margin: 0.75rem auto 0.25rem;
+  height: 12.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drawer-car-cutout img {
+  max-height: 11.75rem;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 24px rgba(17, 19, 23, 0.25));
+}
+
+.drawer-body {
+  padding: 1.75rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.drawer-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.drawer-subtitle {
+  margin: 0.4rem 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+/* Technical Specification Table inside Specs Drawer */
+.spec-matrix {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.spec-matrix-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.spec-matrix-label {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.spec-matrix-value {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.drawer-footer {
+  padding: 1.25rem 1.75rem;
+  border-top: 1px solid var(--border-subtle);
+  background-color: #fafbfc;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Form Layout (novalidate forms for POST & PUT /api/bookings) */
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.form-row-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.form-field label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.form-field input,
+.form-field select {
+  height: 2.85rem;
+  padding: 0 0.95rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background-color: #ffffff;
+  font-size: var(--text-body);
+  color: var(--ink);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.form-hint {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.form-vehicle-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.form-vehicle-preview[hidden] {
+  display: none;
+}
+
+.form-vehicle-preview img {
+  width: 6.2rem;
+  height: 3.4rem;
+  object-fit: contain;
+}
+
+/* Floating Toast Notification Stack */
+.toast-region {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  width: min(26rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.toast-card {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-carbon);
+  color: var(--ink-on-dark);
+  box-shadow: 0 18px 40px rgba(17, 19, 23, 0.24);
+  border-left: 4px solid var(--accent);
+}
+
+.toast-card-error {
+  background-color: #221112;
+  border-left-color: #ef4444;
+}
+
+.toast-card-success {
+  border-left-color: #10b981;
+}
+
+.toast-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: var(--text-sm);
+}
+
+.toast-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.toast-message {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.toast-dismiss {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: var(--text-body);
+  cursor: pointer;
+  padding: 0 0.25rem;
+}
+
+@media (max-width: 640px) {
+  .form-row-two {
+    grid-template-columns: 1fr;
+  }
+
+  .lookup-form {
+    width: 100%;
+  }
+
+  .lookup-form .control-input {
+    flex: 1;
+    width: auto;
+  }
+}
